@@ -50,6 +50,13 @@ export function Steps({ dashboard = false }: { dashboard?: boolean }) {
   return <ol className="grid-three steps">{steps.map(([title, detail], index) => <li className="panel stack-16" key={title}><span className="step-number">0{index + 1}</span><h3>{title}</h3><p>{detail}</p></li>)}</ol>;
 }
 export function PluginCard({ plugin, onSelect }: { plugin: typeof plugins[number]; onSelect?: () => void }) {
-  const content = <><span className="caption uppercase">{plugin.category}</span><h3>{plugin.name}</h3><p>{plugin.description}</p><span className="caption blue">Coming soon · concept</span></>;
-  return onSelect ? <button className="panel plugin-card stack-16" onClick={onSelect} aria-label={`View ${plugin.name} concept`}>{content}</button> : <article className="panel plugin-card stack-16">{content}</article>;
+  const id = useId();
+  const Heading = onSelect ? "h2" : "h3";
+  return <article className="panel plugin-card stack-16">
+    <span id={`${id}-category`} className="caption uppercase">{plugin.category}</span>
+    <Heading className="h3"><span id={`${id}-title`}>{plugin.name}</span></Heading>
+    {onSelect && <button className="plugin-card-action" onClick={onSelect} aria-labelledby={`${id}-title`} aria-describedby={`${id}-category ${id}-description ${id}-availability`} />}
+    <p id={`${id}-description`}>{plugin.description}</p>
+    <span id={`${id}-availability`} className="caption blue">Coming soon · concept</span>
+  </article>;
 }
