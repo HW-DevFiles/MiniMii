@@ -45,7 +45,7 @@ hr { border: 0; height: 1px; background: var(--line); width: 100%; margin: 0; fl
 .landing-nav { display: flex; gap: 40px; align-items: center; justify-content: space-between; padding-block: 16px; }
 .nav-top { display: flex; align-items: center; justify-content: space-between; }
 .public-links { display: flex; flex: 1; justify-content: space-evenly; gap: 24px; align-items: center; font-size: 15px; line-height: 22px; }
-.public-links a, .footer-links a:not(.wordmark) { min-height: 44px; display: inline-flex; align-items: center; }
+.public-links a, .footer-links a:not(.wordmark) { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .public-links a:last-child { color: var(--muted); }.nav-download { min-width: 180px; }
 .mobile-menu, .compact-label { display: none; }
 .hero { text-align: center; align-items: center; }
