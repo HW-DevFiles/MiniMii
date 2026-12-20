@@ -132,7 +132,7 @@ input::placeholder { color: var(--muted); opacity: 1; }
   .character-selector { gap: 8px; flex-wrap: nowrap; }.character-selector .button { flex: 1; min-width: 0; padding-inline: 12px; }
   .dashboard-closet .shared-preview .portrait { width: 272px; height: 280px; max-width: 100%; }
   .appearance-fields, .account-panels { grid-template-columns: 1fr; }.account-panels .button { width: 100%; min-width: 0; }
-  .category-filters { gap: 8px; flex-wrap: nowrap; }.category-filters .button, .category-filters .button:nth-child(2), .category-filters .button:nth-child(3) { min-width: 0; padding-inline: 16px; }
+  .category-filters { gap: 8px; }.category-filters .button, .category-filters .button:nth-child(2), .category-filters .button:nth-child(3) { min-width: 0; padding-inline: 16px; }
 }
 @media (max-width: 360px) { .container { width: calc(100% - 32px); }.landing-nav { gap: 8px; }.nav-download { min-width: 96px; padding-inline: 16px; }.wordmark { font-size: 25px; }.dashboard-nav, .dashboard-content { padding-inline: 16px; }.destinations { font-size: 14px; }.outfit-tile { padding: 8px; }.outfit-tile .ui { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .pickup-instructions { display: grid; gap: 8px; }.reduced-description { display: block; } *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }.demo-character, .fit-check { transform: none !important; }.section, .tab-panel, .fit-check { opacity: 1 !important; } }
