@@ -25,7 +25,11 @@ export function DesktopDemo() {
   useEffect(() => {
     if (ready && inView && !arrived.current) {
       arrived.current = true;
-      if (!reduced) playback.current = animate(".demo-character", { x: [-36, -26, -18, -8, 0], y: [0, -3, 0, -2, 0] }, { duration: 1.2, ease: "easeOut" });
+      if (!reduced) {
+        const arrival = animate(".demo-character", { x: [-36, -26, -18, -8, 0], y: [0, -3, 0, -2, 0] }, { duration: 1.2, ease: "easeOut" });
+        playback.current = arrival;
+        arrival.then(() => { if (playback.current === arrival) playback.current = null; });
+      }
     }
     if (!inView) { playback.current?.pause(); tracking.current?.stop(); }
     else if (!manualPause.current) playback.current?.play();
@@ -48,7 +52,7 @@ export function DesktopDemo() {
     const controls = animate(".demo-character", { x: [0, 0, 0, 0, 0, 25, 35, 26, 25, 25, 0], y: [0, -12, 0, -22, -8, -58, -54, -58, -54, -20, 0], rotate: [0, 0, 0, 0, 0, -4, 3, -2, 1, 0, 0] }, { duration: 4.8, ease: "easeInOut" });
     playback.current = controls;
     await controls;
-    if (generation.current === run) { setPlaying(false); setStatus("Landed. Replay to see the two tugs and double-click release again."); }
+    if (generation.current === run) { playback.current = null; setPlaying(false); setStatus("Landed. Replay to see the two tugs and double-click release again."); }
   }
   function togglePause() {
     manualPause.current = !manualPause.current; setPaused(manualPause.current);

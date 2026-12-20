@@ -27,7 +27,7 @@ export function Reveal({ children, id, className = "" }: { children: ReactNode; 
 export function Tabs({ labels, active, onChange, children }: { labels: string[]; active: string; onChange: (value: string) => void; children: ReactNode }) {
   const id = useId();
   const reduced = useMotionPreference();
-  return <div className="tab-group"><div role="tablist" aria-label={`${labels.join(" and ")} views`} className="tabs">{labels.map((label, index) => <button key={label} id={`${id}-tab-${index}`} role="tab" aria-selected={label === active} aria-controls={`${id}-panel-${index}`} tabIndex={label === active ? 0 : -1} onClick={() => onChange(label)} onKeyDown={event => {
+  return <div className="tab-group"><div role="tablist" aria-label={`${labels.join(" and ")} views`} className="tabs">{labels.map((label, index) => <button key={label} id={`${id}-tab-${index}`} role="tab" aria-selected={label === active} aria-controls={label === active ? `${id}-panel-${index}` : undefined} tabIndex={label === active ? 0 : -1} onClick={() => onChange(label)} onKeyDown={event => {
     let next = index;
     if (event.key === "ArrowRight") next = (index + 1) % labels.length;
     else if (event.key === "ArrowLeft") next = (index - 1 + labels.length) % labels.length;
@@ -35,7 +35,7 @@ export function Tabs({ labels, active, onChange, children }: { labels: string[];
     else if (event.key === "End") next = labels.length - 1;
     else return;
     event.preventDefault(); onChange(labels[next]); document.getElementById(`${id}-tab-${next}`)?.focus();
-  }}>{label}</button>)}</div><motion.div key={active} id={`${id}-panel-${labels.indexOf(active)}`} role="tabpanel" aria-labelledby={`${id}-tab-${labels.indexOf(active)}`} tabIndex={0} className="tab-panel" initial={false} animate={reduced ? undefined : { opacity: [0.8, 1] }} transition={{ duration: 0.15 }}>{children}</motion.div></div>;
+  }}>{label}</button>)}</div><motion.div key={active} id={`${id}-panel-${labels.indexOf(active)}`} role="tabpanel" aria-labelledby={`${id}-tab-${labels.indexOf(active)}`} tabIndex={0} className="tab-panel" initial={reduced ? false : { opacity: 0.8 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}>{children}</motion.div></div>;
 }
 export function Steps({ dashboard = false }: { dashboard?: boolean }) {
   const steps = dashboard ? [

@@ -24,7 +24,7 @@ export function SharedCloset({ dashboard = false }: { dashboard?: boolean }) {
   const preview = previewAsset(character, outfit);
   return <div className={`dressing-room ${dashboard ? "dashboard-closet" : ""}`}>
     <div className={`shared-preview ${person.tint} stack-16`}>
-      <motion.div className="fit-check" key={`${character}-${outfit}`} initial={false} animate={reduced ? undefined : { opacity: [0.25, 1] }} transition={{ duration: 0.22 }}><Portrait asset={preview.asset} alt={`${person.name} wearing ${preview.exact ? look.name : "their default outfit"}`} /></motion.div>
+      <motion.div className="fit-check" key={`${character}-${outfit}`} initial={reduced ? false : { opacity: 0.25 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }}><Portrait asset={preview.asset} alt={`${person.name} wearing ${preview.exact ? look.name : "their default outfit"}`} /></motion.div>
       <h3>{person.name}{!dashboard && ` · ${look.name}`}</h3>
       {dashboard && <p className="ui">{look.name} · selected</p>}
       <p className="caption muted">{dashboard ? "Your browser preview is saved for this visit. Your Mac appearance has not changed." : "Preview only · dress your companion in the Mac app."}</p>
