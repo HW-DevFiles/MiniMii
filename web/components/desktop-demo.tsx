@@ -36,15 +36,15 @@ export function DesktopDemo() {
   }, [ready, inView, reduced, animate]);
   useEffect(() => {
     if (reduced) {
-      generation.current += 1; playback.current?.stop(); tracking.current?.stop();
+      generation.current += 1; playback.current?.stop(); playback.current = null; tracking.current?.stop();
       animate(".demo-character", { x: 0, y: 0, rotate: 0 }, { duration: 0 });
     }
   }, [reduced, animate]);
-  useEffect(() => () => { generation.current += 1; playback.current?.stop(); tracking.current?.stop(); }, []);
+  useEffect(() => () => { generation.current += 1; playback.current?.stop(); playback.current = null; tracking.current?.stop(); }, []);
   async function pickup() {
     generation.current += 1;
     const run = generation.current;
-    playback.current?.stop(); tracking.current?.stop();
+    playback.current?.stop(); playback.current = null; tracking.current?.stop();
     manualPause.current = false; setPaused(false); setFollow(false); followRef.current = false;
     setStatus(reduced ? "Pickup: two upward crown tugs, carry, then double-click to land." : "Pickup demonstration: two crown tugs, carry, then a gentle landing.");
     if (reduced) return;
@@ -62,7 +62,7 @@ export function DesktopDemo() {
   }
   function toggleFollow() {
     if (reduced) return;
-    playback.current?.stop(); generation.current += 1; setPlaying(false);
+    playback.current?.stop(); playback.current = null; generation.current += 1; setPlaying(false);
     manualPause.current = false; setPaused(false);
     followRef.current = !followRef.current; setFollow(followRef.current);
     setStatus(followRef.current ? "Follow on. Move inside the demo, or use this button for a small attention turn." : "Follow off. Your companion settles.");
